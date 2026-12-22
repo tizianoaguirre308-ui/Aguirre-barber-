@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15181d">
+  <title>Aguirre Barber | Club de Fidelidad</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand-mark">AB</div>
+  <div><div class="brand">AGUIRRE <span>BARBER</span></div><div class="subbrand">CLUB DE FIDELIDAD</div></div>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">TU CONFIANZA TIENE RECOMPENSA</p>
+    <h1>Cada visita<br><span>cuenta.</span></h1>
+    <p class="muted">Sumá visitas, desbloqueá beneficios y disfrutá tu próximo corte.</p>
+  </section>
+
+  <section class="panel" id="auth-panel">
+    <h2>Tu tarjeta digital</h2>
+    <p class="muted">Registrate o ingresá con tu email para consultar tu tarjeta.</p>
+    <label>Nombre y apellido</label><input id="name" placeholder="Tu nombre" autocomplete="name">
+    <label>Email</label><input id="email" type="email" placeholder="tu@email.com" autocomplete="email">
+    <label>WhatsApp</label><input id="phone" type="tel" placeholder="11 1234 5678" autocomplete="tel">
+    <button id="register">Crear mi tarjeta / ingresar</button>
+    <p class="hint" id="auth-message">Te enviaremos un enlace seguro a tu email.</p>
+  </section>
+
+  <section class="panel hidden" id="card-panel">
+    <div class="card-head"><div><p class="eyebrow">AGUIRRE BARBER</p><h2>Mi fidelidad</h2></div><span class="tag">CLIENTE</span></div>
+    <p id="welcome" class="muted"></p>
+    <div class="stamps" id="stamps"></div>
+    <div class="reward" id="reward"></div>
+    <div class="qr-wrap"><div id="customer-qr"></div><p class="hint">Mostrá este QR en tu próxima visita.</p></div>
+    <button class="secondary" id="logout">Cerrar sesión</button>
+  </section>
+
+  <section class="panel hidden" id="admin-panel">
+    <div class="card-head"><div><p class="eyebrow">ACCESO PRIVADO</p><h2>Panel de Aguirre</h2></div><span class="tag blue">ADMIN</span></div>
+    <p class="muted">Escaneá el QR del cliente para registrar una visita.</p>
+    <div id="reader"></div>
+    <button id="start-scan">Activar cámara y escanear</button>
+    <div id="admin-message" class="hint"></div>
+    <div class="manual">
+      <label>O pegá el código del QR</label>
+      <input id="manual-token" placeholder="Código de tarjeta">
+      <button class="secondary" id="manual-add">Registrar visita</button>
+    </div>
+    <h3>Últimas visitas</h3><div id="recent-visits" class="muted">Todavía no hay movimientos.</div>
+    <button class="secondary" id="admin-logout">Cerrar sesión</button>
+  </section>
+</main>
+<footer>AGUIRRE BARBER · Cañuelas, Buenos Aires</footer>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</body>
+</html>
